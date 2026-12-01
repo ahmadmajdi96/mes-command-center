@@ -24,7 +24,6 @@ const PAGES = [
 ];
 
 const QUICK = [
-  { label: "Log downtime event", path: "/downtime" },
   { label: "Request an approval", path: "/approvals" },
 ];
 
@@ -43,9 +42,6 @@ const SOURCES: Src[] = [
   { group: "Stations", table: "stations", cols: "id,name,line_id,status", search: ["id", "name"], title: (r) => `${r.id} · ${r.name}`, sub: (r) => `${r.line_id} · ${r.status}`, path: (r) => `/stations/${r.id}` },
   { group: "Machines", table: "machines", cols: "id,name,protocol,status", search: ["id", "name"], title: (r) => `${r.id} · ${r.name}`, sub: (r) => `${r.protocol} · ${r.status}`, path: (r) => `/machines/${r.id}` },
   { group: "Material lots", table: "material_lots", cols: "id,lot_number,name,sku,status", search: ["id", "lot_number", "name", "sku"], title: (r) => `${r.lot_number} · ${r.name ?? r.sku}`, sub: (r) => r.status, path: (r) => `/material-lots/${r.id}` },
-  { group: "Nonconformances", table: "nonconformances", cols: "id,description,status,production_order_id", search: ["id", "description"], title: (r) => `${r.id} · ${r.description ?? ""}`, sub: (r) => r.status, path: (r) => `/nonconformance/${r.id}` },
-  { group: "Downtime", table: "downtime_events", cols: "id,line_name,reason_code,status", search: ["id", "reason_code", "line_name"], title: (r) => `${r.id} · ${r.reason_code}`, sub: (r) => `${r.line_name} · ${r.status}`, path: (r) => `/record/downtime/${r.id}` },
-  { group: "Tools", table: "tools", cols: "id,code,name,status", search: ["id", "code", "name"], title: (r) => `${r.code} · ${r.name}`, sub: (r) => r.status, path: (r) => `/record/tool/${r.id}` },
   { group: "Approvals", table: "approval_requests", cols: "id,kind,summary,status", search: ["summary", "ref_id"], title: (r) => r.summary ?? r.id, sub: (r) => `${r.kind} · ${r.status}`, path: (r) => `/record/approval/${r.id}` },
 ];
 

@@ -33,6 +33,10 @@ export const Route = createFileRoute("/_authenticated/traceability")({
     meta: [
       { title: "Traceability · Cortanex MES" },
       { name: "description", content: "Full chronological trace of every action across production lines and stations — who, what, when." },
+      { property: "og:title", content: "Traceability · Cortanex MES" },
+      { property: "og:description", content: "Production evidence, activity history and trace exports." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   validateSearch: (s: Record<string, unknown>): TraceSearch => ({
@@ -113,8 +117,8 @@ function entityLinkFor(e: AuditEntry): { to: string; params?: any } | null {
     case "user": return null;
     case "work_order": return { to: "/work-orders/$woId", params: { woId: e.entityId } };
     case "assignment": return null;
-    case "downtime": return { to: "/downtime" };
-    case "hold": return { to: "/quality" };
+    case "downtime": return null;
+    case "hold": return null;
     case "genealogy": return { to: "/genealogy" };
     case "step_template": return null;
     default: return null;

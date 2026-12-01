@@ -4,10 +4,12 @@ export const RETIRED_PAGE_ROOTS = [
   "users", "assignments", "skills", "shifts",
   "execution", "mobile", "hmi", "operator", "step-templates",
   "master-data", "erp-contract", "integrations", "integration-health", "access", "roles",
+  "downtime", "analytics", "tools", "telemetry", "inspection-plans", "nonconformance", "settings", "quality",
 ] as const;
 
 export const RETIRED_RECORD_KINDS = [
   "assignment", "stock", "receipt", "person", "portal", "portal_event", "work_center", "bom", "routing", "version",
+  "downtime", "tool",
 ] as const;
 
 /** Stored alerts can outlive their destination screens. Do not expose stale navigation. */

@@ -7,7 +7,6 @@ import {
   AlertOctagon,
   Activity,
   ShieldCheck,
-  Settings,
 
 
   Boxes,
@@ -52,16 +51,9 @@ export const execution = [
   { title: "Rework Tasks", url: "/rework", icon: GitBranch },
   { title: "Work Instructions", url: "/work-instructions", icon: ListChecks },
   { title: "Approvals & Signatures", url: "/approvals", icon: ShieldCheck },
-  { title: "Tools", url: "/tools", icon: Settings },
 ];
 
 export const monitoring = [
-  { title: "Andon / Downtime", url: "/downtime", icon: AlertOctagon },
-  { title: "Plant Analytics", url: "/analytics", icon: Activity },
-  { title: "Telemetry", url: "/telemetry", icon: Activity },
-  { title: "Quality Holds", url: "/quality", icon: ShieldCheck },
-  { title: "Inspection Plans", url: "/inspection-plans", icon: ListChecks },
-  { title: "Nonconformance", url: "/nonconformance", icon: AlertOctagon },
   { title: "Routing Rules", url: "/routing-rules", icon: GitBranch },
   { title: "Waste Reasons", url: "/waste-reasons", icon: Trash2 },
 ];
@@ -72,7 +64,6 @@ export const platform = [
   { title: "Audit Log", url: "/audit", icon: History },
   { title: "Admin Activity", url: "/admin-log", icon: History },
   { title: "Notifications", url: "/notifications", icon: Radio },
-  { title: "Settings", url: "/settings", icon: Settings },
   { title: "Technical Documentation", url: "/documentation", icon: BookOpen },
 
 ];

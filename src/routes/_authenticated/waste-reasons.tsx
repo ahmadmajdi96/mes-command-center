@@ -14,6 +14,10 @@ export const Route = createFileRoute("/_authenticated/waste-reasons")({
     meta: [
       { title: "Waste Reasons · Cortanex MES" },
       { name: "description", content: "Manage the global catalog of scrap/waste reason codes used by HMI and operator apps." },
+      { property: "og:title", content: "Waste Reasons · Cortanex MES" },
+      { property: "og:description", content: "Scrap and reject reason catalog for production execution." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: WasteReasonsPage,
@@ -46,8 +50,8 @@ function WasteReasonsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <Link to="/settings" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">
-          <ArrowLeft className="h-3 w-3" /> Settings
+        <Link to="/" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">
+          <ArrowLeft className="h-3 w-3" /> Control Center
         </Link>
         <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">Scrap &amp; Reject Reasons</h1>
         <p className="text-xs text-muted-foreground">Global catalog. Per-station subsets are configured from the HMI setup page.</p>

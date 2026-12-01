@@ -15,36 +15,26 @@ import { Route as DocumentationRouteImport } from './routes/documentation'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
 import { Route as AuthenticatedAdminLogRouteImport } from './routes/_authenticated/admin-log'
-import { Route as AuthenticatedAnalyticsRouteImport } from './routes/_authenticated/analytics'
 import { Route as AuthenticatedApprovalsRouteImport } from './routes/_authenticated/approvals'
 import { Route as AuthenticatedAuditRouteImport } from './routes/_authenticated/audit'
-import { Route as AuthenticatedDowntimeRouteImport } from './routes/_authenticated/downtime'
 import { Route as AuthenticatedGenealogyRouteImport } from './routes/_authenticated/genealogy'
 import { Route as AuthenticatedLiveRouteImport } from './routes/_authenticated/live'
 import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
-import { Route as AuthenticatedQualityRouteImport } from './routes/_authenticated/quality'
 import { Route as AuthenticatedRecallRouteImport } from './routes/_authenticated/recall'
 import { Route as AuthenticatedReworkRouteImport } from './routes/_authenticated/rework'
-import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
-import { Route as AuthenticatedTelemetryRouteImport } from './routes/_authenticated/telemetry'
-import { Route as AuthenticatedToolsRouteImport } from './routes/_authenticated/tools'
 import { Route as AuthenticatedTraceabilityRouteImport } from './routes/_authenticated/traceability'
 import { Route as AuthenticatedTrackingRouteImport } from './routes/_authenticated/tracking'
 import { Route as AuthenticatedWasteReasonsRouteImport } from './routes/_authenticated/waste-reasons'
 import { Route as AuthenticatedWipRouteImport } from './routes/_authenticated/wip'
 import { Route as AuthenticatedWorkInstructionsRouteImport } from './routes/_authenticated/work-instructions'
 import { Route as AuthenticatedBatchesBatchIdRouteImport } from './routes/_authenticated/batches.$batchId'
-import { Route as AuthenticatedInspectionPlansIndexRouteImport } from './routes/_authenticated/inspection-plans.index'
-import { Route as AuthenticatedInspectionPlansPlanIdRouteImport } from './routes/_authenticated/inspection-plans.$planId'
 import { Route as AuthenticatedLinesIndexRouteImport } from './routes/_authenticated/lines.index'
 import { Route as AuthenticatedLinesLineIdRouteImport } from './routes/_authenticated/lines.$lineId'
 import { Route as AuthenticatedMachinesIndexRouteImport } from './routes/_authenticated/machines.index'
 import { Route as AuthenticatedMachinesMachineIdRouteImport } from './routes/_authenticated/machines.$machineId'
 import { Route as AuthenticatedMaterialLotsIndexRouteImport } from './routes/_authenticated/material-lots.index'
 import { Route as AuthenticatedMaterialLotsLotIdRouteImport } from './routes/_authenticated/material-lots.$lotId'
-import { Route as AuthenticatedNonconformanceIndexRouteImport } from './routes/_authenticated/nonconformance.index'
-import { Route as AuthenticatedNonconformanceNcIdRouteImport } from './routes/_authenticated/nonconformance.$ncId'
 import { Route as AuthenticatedRoutingRulesIndexRouteImport } from './routes/_authenticated/routing-rules.index'
 import { Route as AuthenticatedRoutingRulesRuleIdRouteImport } from './routes/_authenticated/routing-rules.$ruleId'
 import { Route as AuthenticatedStationsIndexRouteImport } from './routes/_authenticated/stations.index'
@@ -93,11 +83,6 @@ const AuthenticatedAdminLogRoute = AuthenticatedAdminLogRouteImport.update({
   path: '/admin-log',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedAnalyticsRoute = AuthenticatedAnalyticsRouteImport.update({
-  id: '/analytics',
-  path: '/analytics',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedApprovalsRoute = AuthenticatedApprovalsRouteImport.update({
   id: '/approvals',
   path: '/approvals',
@@ -106,11 +91,6 @@ const AuthenticatedApprovalsRoute = AuthenticatedApprovalsRouteImport.update({
 const AuthenticatedAuditRoute = AuthenticatedAuditRouteImport.update({
   id: '/audit',
   path: '/audit',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedDowntimeRoute = AuthenticatedDowntimeRouteImport.update({
-  id: '/downtime',
-  path: '/downtime',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedGenealogyRoute = AuthenticatedGenealogyRouteImport.update({
@@ -134,11 +114,6 @@ const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedQualityRoute = AuthenticatedQualityRouteImport.update({
-  id: '/quality',
-  path: '/quality',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedRecallRoute = AuthenticatedRecallRouteImport.update({
   id: '/recall',
   path: '/recall',
@@ -147,21 +122,6 @@ const AuthenticatedRecallRoute = AuthenticatedRecallRouteImport.update({
 const AuthenticatedReworkRoute = AuthenticatedReworkRouteImport.update({
   id: '/rework',
   path: '/rework',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedTelemetryRoute = AuthenticatedTelemetryRouteImport.update({
-  id: '/telemetry',
-  path: '/telemetry',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedToolsRoute = AuthenticatedToolsRouteImport.update({
-  id: '/tools',
-  path: '/tools',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedTraceabilityRoute =
@@ -198,18 +158,6 @@ const AuthenticatedBatchesBatchIdRoute =
     path: '/batches/$batchId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedInspectionPlansIndexRoute =
-  AuthenticatedInspectionPlansIndexRouteImport.update({
-    id: '/inspection-plans/',
-    path: '/inspection-plans/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedInspectionPlansPlanIdRoute =
-  AuthenticatedInspectionPlansPlanIdRouteImport.update({
-    id: '/inspection-plans/$planId',
-    path: '/inspection-plans/$planId',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
 const AuthenticatedLinesIndexRoute = AuthenticatedLinesIndexRouteImport.update({
   id: '/lines/',
   path: '/lines/',
@@ -243,18 +191,6 @@ const AuthenticatedMaterialLotsLotIdRoute =
   AuthenticatedMaterialLotsLotIdRouteImport.update({
     id: '/material-lots/$lotId',
     path: '/material-lots/$lotId',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedNonconformanceIndexRoute =
-  AuthenticatedNonconformanceIndexRouteImport.update({
-    id: '/nonconformance/',
-    path: '/nonconformance/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedNonconformanceNcIdRoute =
-  AuthenticatedNonconformanceNcIdRouteImport.update({
-    id: '/nonconformance/$ncId',
-    path: '/nonconformance/$ncId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedRoutingRulesIndexRoute =
@@ -363,40 +299,30 @@ export interface FileRoutesByFullPath {
   '/documentation': typeof DocumentationRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin-log': typeof AuthenticatedAdminLogRoute
-  '/analytics': typeof AuthenticatedAnalyticsRoute
   '/approvals': typeof AuthenticatedApprovalsRoute
   '/audit': typeof AuthenticatedAuditRoute
-  '/downtime': typeof AuthenticatedDowntimeRoute
   '/genealogy': typeof AuthenticatedGenealogyRoute
   '/live': typeof AuthenticatedLiveRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profile': typeof AuthenticatedProfileRoute
-  '/quality': typeof AuthenticatedQualityRoute
   '/recall': typeof AuthenticatedRecallRoute
   '/rework': typeof AuthenticatedReworkRoute
-  '/settings': typeof AuthenticatedSettingsRoute
-  '/telemetry': typeof AuthenticatedTelemetryRoute
-  '/tools': typeof AuthenticatedToolsRoute
   '/traceability': typeof AuthenticatedTraceabilityRoute
   '/tracking': typeof AuthenticatedTrackingRoute
   '/waste-reasons': typeof AuthenticatedWasteReasonsRoute
   '/wip': typeof AuthenticatedWipRoute
   '/work-instructions': typeof AuthenticatedWorkInstructionsRoute
   '/batches/$batchId': typeof AuthenticatedBatchesBatchIdRoute
-  '/inspection-plans/$planId': typeof AuthenticatedInspectionPlansPlanIdRoute
   '/lines/$lineId': typeof AuthenticatedLinesLineIdRoute
   '/machines/$machineId': typeof AuthenticatedMachinesMachineIdRoute
   '/material-lots/$lotId': typeof AuthenticatedMaterialLotsLotIdRoute
-  '/nonconformance/$ncId': typeof AuthenticatedNonconformanceNcIdRoute
   '/routing-rules/$ruleId': typeof AuthenticatedRoutingRulesRuleIdRoute
   '/stations/$stationId': typeof AuthenticatedStationsStationIdRoute
   '/units/$uid': typeof AuthenticatedUnitsUidRoute
   '/work-orders/$woId': typeof AuthenticatedWorkOrdersWoIdRoute
-  '/inspection-plans/': typeof AuthenticatedInspectionPlansIndexRoute
   '/lines/': typeof AuthenticatedLinesIndexRoute
   '/machines/': typeof AuthenticatedMachinesIndexRoute
   '/material-lots/': typeof AuthenticatedMaterialLotsIndexRoute
-  '/nonconformance/': typeof AuthenticatedNonconformanceIndexRoute
   '/routing-rules/': typeof AuthenticatedRoutingRulesIndexRoute
   '/stations/': typeof AuthenticatedStationsIndexRoute
   '/work-orders/': typeof AuthenticatedWorkOrdersIndexRoute
@@ -417,20 +343,14 @@ export interface FileRoutesByTo {
   '/documentation': typeof DocumentationRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin-log': typeof AuthenticatedAdminLogRoute
-  '/analytics': typeof AuthenticatedAnalyticsRoute
   '/approvals': typeof AuthenticatedApprovalsRoute
   '/audit': typeof AuthenticatedAuditRoute
-  '/downtime': typeof AuthenticatedDowntimeRoute
   '/genealogy': typeof AuthenticatedGenealogyRoute
   '/live': typeof AuthenticatedLiveRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profile': typeof AuthenticatedProfileRoute
-  '/quality': typeof AuthenticatedQualityRoute
   '/recall': typeof AuthenticatedRecallRoute
   '/rework': typeof AuthenticatedReworkRoute
-  '/settings': typeof AuthenticatedSettingsRoute
-  '/telemetry': typeof AuthenticatedTelemetryRoute
-  '/tools': typeof AuthenticatedToolsRoute
   '/traceability': typeof AuthenticatedTraceabilityRoute
   '/tracking': typeof AuthenticatedTrackingRoute
   '/waste-reasons': typeof AuthenticatedWasteReasonsRoute
@@ -438,20 +358,16 @@ export interface FileRoutesByTo {
   '/work-instructions': typeof AuthenticatedWorkInstructionsRoute
   '/': typeof AuthenticatedIndexRoute
   '/batches/$batchId': typeof AuthenticatedBatchesBatchIdRoute
-  '/inspection-plans/$planId': typeof AuthenticatedInspectionPlansPlanIdRoute
   '/lines/$lineId': typeof AuthenticatedLinesLineIdRoute
   '/machines/$machineId': typeof AuthenticatedMachinesMachineIdRoute
   '/material-lots/$lotId': typeof AuthenticatedMaterialLotsLotIdRoute
-  '/nonconformance/$ncId': typeof AuthenticatedNonconformanceNcIdRoute
   '/routing-rules/$ruleId': typeof AuthenticatedRoutingRulesRuleIdRoute
   '/stations/$stationId': typeof AuthenticatedStationsStationIdRoute
   '/units/$uid': typeof AuthenticatedUnitsUidRoute
   '/work-orders/$woId': typeof AuthenticatedWorkOrdersWoIdRoute
-  '/inspection-plans': typeof AuthenticatedInspectionPlansIndexRoute
   '/lines': typeof AuthenticatedLinesIndexRoute
   '/machines': typeof AuthenticatedMachinesIndexRoute
   '/material-lots': typeof AuthenticatedMaterialLotsIndexRoute
-  '/nonconformance': typeof AuthenticatedNonconformanceIndexRoute
   '/routing-rules': typeof AuthenticatedRoutingRulesIndexRoute
   '/stations': typeof AuthenticatedStationsIndexRoute
   '/work-orders': typeof AuthenticatedWorkOrdersIndexRoute
@@ -474,20 +390,14 @@ export interface FileRoutesById {
   '/documentation': typeof DocumentationRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/admin-log': typeof AuthenticatedAdminLogRoute
-  '/_authenticated/analytics': typeof AuthenticatedAnalyticsRoute
   '/_authenticated/approvals': typeof AuthenticatedApprovalsRoute
   '/_authenticated/audit': typeof AuthenticatedAuditRoute
-  '/_authenticated/downtime': typeof AuthenticatedDowntimeRoute
   '/_authenticated/genealogy': typeof AuthenticatedGenealogyRoute
   '/_authenticated/live': typeof AuthenticatedLiveRoute
   '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
-  '/_authenticated/quality': typeof AuthenticatedQualityRoute
   '/_authenticated/recall': typeof AuthenticatedRecallRoute
   '/_authenticated/rework': typeof AuthenticatedReworkRoute
-  '/_authenticated/settings': typeof AuthenticatedSettingsRoute
-  '/_authenticated/telemetry': typeof AuthenticatedTelemetryRoute
-  '/_authenticated/tools': typeof AuthenticatedToolsRoute
   '/_authenticated/traceability': typeof AuthenticatedTraceabilityRoute
   '/_authenticated/tracking': typeof AuthenticatedTrackingRoute
   '/_authenticated/waste-reasons': typeof AuthenticatedWasteReasonsRoute
@@ -495,20 +405,16 @@ export interface FileRoutesById {
   '/_authenticated/work-instructions': typeof AuthenticatedWorkInstructionsRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
   '/_authenticated/batches/$batchId': typeof AuthenticatedBatchesBatchIdRoute
-  '/_authenticated/inspection-plans/$planId': typeof AuthenticatedInspectionPlansPlanIdRoute
   '/_authenticated/lines/$lineId': typeof AuthenticatedLinesLineIdRoute
   '/_authenticated/machines/$machineId': typeof AuthenticatedMachinesMachineIdRoute
   '/_authenticated/material-lots/$lotId': typeof AuthenticatedMaterialLotsLotIdRoute
-  '/_authenticated/nonconformance/$ncId': typeof AuthenticatedNonconformanceNcIdRoute
   '/_authenticated/routing-rules/$ruleId': typeof AuthenticatedRoutingRulesRuleIdRoute
   '/_authenticated/stations/$stationId': typeof AuthenticatedStationsStationIdRoute
   '/_authenticated/units/$uid': typeof AuthenticatedUnitsUidRoute
   '/_authenticated/work-orders/$woId': typeof AuthenticatedWorkOrdersWoIdRoute
-  '/_authenticated/inspection-plans/': typeof AuthenticatedInspectionPlansIndexRoute
   '/_authenticated/lines/': typeof AuthenticatedLinesIndexRoute
   '/_authenticated/machines/': typeof AuthenticatedMachinesIndexRoute
   '/_authenticated/material-lots/': typeof AuthenticatedMaterialLotsIndexRoute
-  '/_authenticated/nonconformance/': typeof AuthenticatedNonconformanceIndexRoute
   '/_authenticated/routing-rules/': typeof AuthenticatedRoutingRulesIndexRoute
   '/_authenticated/stations/': typeof AuthenticatedStationsIndexRoute
   '/_authenticated/work-orders/': typeof AuthenticatedWorkOrdersIndexRoute
@@ -532,40 +438,30 @@ export interface FileRouteTypes {
     | '/documentation'
     | '/reset-password'
     | '/admin-log'
-    | '/analytics'
     | '/approvals'
     | '/audit'
-    | '/downtime'
     | '/genealogy'
     | '/live'
     | '/notifications'
     | '/profile'
-    | '/quality'
     | '/recall'
     | '/rework'
-    | '/settings'
-    | '/telemetry'
-    | '/tools'
     | '/traceability'
     | '/tracking'
     | '/waste-reasons'
     | '/wip'
     | '/work-instructions'
     | '/batches/$batchId'
-    | '/inspection-plans/$planId'
     | '/lines/$lineId'
     | '/machines/$machineId'
     | '/material-lots/$lotId'
-    | '/nonconformance/$ncId'
     | '/routing-rules/$ruleId'
     | '/stations/$stationId'
     | '/units/$uid'
     | '/work-orders/$woId'
-    | '/inspection-plans/'
     | '/lines/'
     | '/machines/'
     | '/material-lots/'
-    | '/nonconformance/'
     | '/routing-rules/'
     | '/stations/'
     | '/work-orders/'
@@ -586,20 +482,14 @@ export interface FileRouteTypes {
     | '/documentation'
     | '/reset-password'
     | '/admin-log'
-    | '/analytics'
     | '/approvals'
     | '/audit'
-    | '/downtime'
     | '/genealogy'
     | '/live'
     | '/notifications'
     | '/profile'
-    | '/quality'
     | '/recall'
     | '/rework'
-    | '/settings'
-    | '/telemetry'
-    | '/tools'
     | '/traceability'
     | '/tracking'
     | '/waste-reasons'
@@ -607,20 +497,16 @@ export interface FileRouteTypes {
     | '/work-instructions'
     | '/'
     | '/batches/$batchId'
-    | '/inspection-plans/$planId'
     | '/lines/$lineId'
     | '/machines/$machineId'
     | '/material-lots/$lotId'
-    | '/nonconformance/$ncId'
     | '/routing-rules/$ruleId'
     | '/stations/$stationId'
     | '/units/$uid'
     | '/work-orders/$woId'
-    | '/inspection-plans'
     | '/lines'
     | '/machines'
     | '/material-lots'
-    | '/nonconformance'
     | '/routing-rules'
     | '/stations'
     | '/work-orders'
@@ -642,20 +528,14 @@ export interface FileRouteTypes {
     | '/documentation'
     | '/reset-password'
     | '/_authenticated/admin-log'
-    | '/_authenticated/analytics'
     | '/_authenticated/approvals'
     | '/_authenticated/audit'
-    | '/_authenticated/downtime'
     | '/_authenticated/genealogy'
     | '/_authenticated/live'
     | '/_authenticated/notifications'
     | '/_authenticated/profile'
-    | '/_authenticated/quality'
     | '/_authenticated/recall'
     | '/_authenticated/rework'
-    | '/_authenticated/settings'
-    | '/_authenticated/telemetry'
-    | '/_authenticated/tools'
     | '/_authenticated/traceability'
     | '/_authenticated/tracking'
     | '/_authenticated/waste-reasons'
@@ -663,20 +543,16 @@ export interface FileRouteTypes {
     | '/_authenticated/work-instructions'
     | '/_authenticated/'
     | '/_authenticated/batches/$batchId'
-    | '/_authenticated/inspection-plans/$planId'
     | '/_authenticated/lines/$lineId'
     | '/_authenticated/machines/$machineId'
     | '/_authenticated/material-lots/$lotId'
-    | '/_authenticated/nonconformance/$ncId'
     | '/_authenticated/routing-rules/$ruleId'
     | '/_authenticated/stations/$stationId'
     | '/_authenticated/units/$uid'
     | '/_authenticated/work-orders/$woId'
-    | '/_authenticated/inspection-plans/'
     | '/_authenticated/lines/'
     | '/_authenticated/machines/'
     | '/_authenticated/material-lots/'
-    | '/_authenticated/nonconformance/'
     | '/_authenticated/routing-rules/'
     | '/_authenticated/stations/'
     | '/_authenticated/work-orders/'
@@ -754,13 +630,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminLogRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/analytics': {
-      id: '/_authenticated/analytics'
-      path: '/analytics'
-      fullPath: '/analytics'
-      preLoaderRoute: typeof AuthenticatedAnalyticsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/approvals': {
       id: '/_authenticated/approvals'
       path: '/approvals'
@@ -773,13 +642,6 @@ declare module '@tanstack/react-router' {
       path: '/audit'
       fullPath: '/audit'
       preLoaderRoute: typeof AuthenticatedAuditRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/downtime': {
-      id: '/_authenticated/downtime'
-      path: '/downtime'
-      fullPath: '/downtime'
-      preLoaderRoute: typeof AuthenticatedDowntimeRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/genealogy': {
@@ -810,13 +672,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProfileRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/quality': {
-      id: '/_authenticated/quality'
-      path: '/quality'
-      fullPath: '/quality'
-      preLoaderRoute: typeof AuthenticatedQualityRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/recall': {
       id: '/_authenticated/recall'
       path: '/recall'
@@ -829,27 +684,6 @@ declare module '@tanstack/react-router' {
       path: '/rework'
       fullPath: '/rework'
       preLoaderRoute: typeof AuthenticatedReworkRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/settings': {
-      id: '/_authenticated/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/telemetry': {
-      id: '/_authenticated/telemetry'
-      path: '/telemetry'
-      fullPath: '/telemetry'
-      preLoaderRoute: typeof AuthenticatedTelemetryRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/tools': {
-      id: '/_authenticated/tools'
-      path: '/tools'
-      fullPath: '/tools'
-      preLoaderRoute: typeof AuthenticatedToolsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/traceability': {
@@ -894,20 +728,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBatchesBatchIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/inspection-plans/': {
-      id: '/_authenticated/inspection-plans/'
-      path: '/inspection-plans'
-      fullPath: '/inspection-plans/'
-      preLoaderRoute: typeof AuthenticatedInspectionPlansIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/inspection-plans/$planId': {
-      id: '/_authenticated/inspection-plans/$planId'
-      path: '/inspection-plans/$planId'
-      fullPath: '/inspection-plans/$planId'
-      preLoaderRoute: typeof AuthenticatedInspectionPlansPlanIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/lines/': {
       id: '/_authenticated/lines/'
       path: '/lines'
@@ -948,20 +768,6 @@ declare module '@tanstack/react-router' {
       path: '/material-lots/$lotId'
       fullPath: '/material-lots/$lotId'
       preLoaderRoute: typeof AuthenticatedMaterialLotsLotIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/nonconformance/': {
-      id: '/_authenticated/nonconformance/'
-      path: '/nonconformance'
-      fullPath: '/nonconformance/'
-      preLoaderRoute: typeof AuthenticatedNonconformanceIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/nonconformance/$ncId': {
-      id: '/_authenticated/nonconformance/$ncId'
-      path: '/nonconformance/$ncId'
-      fullPath: '/nonconformance/$ncId'
-      preLoaderRoute: typeof AuthenticatedNonconformanceNcIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/routing-rules/': {
@@ -1095,20 +901,14 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminLogRoute: typeof AuthenticatedAdminLogRoute
-  AuthenticatedAnalyticsRoute: typeof AuthenticatedAnalyticsRoute
   AuthenticatedApprovalsRoute: typeof AuthenticatedApprovalsRoute
   AuthenticatedAuditRoute: typeof AuthenticatedAuditRoute
-  AuthenticatedDowntimeRoute: typeof AuthenticatedDowntimeRoute
   AuthenticatedGenealogyRoute: typeof AuthenticatedGenealogyRoute
   AuthenticatedLiveRoute: typeof AuthenticatedLiveRoute
   AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
-  AuthenticatedQualityRoute: typeof AuthenticatedQualityRoute
   AuthenticatedRecallRoute: typeof AuthenticatedRecallRoute
   AuthenticatedReworkRoute: typeof AuthenticatedReworkRoute
-  AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
-  AuthenticatedTelemetryRoute: typeof AuthenticatedTelemetryRoute
-  AuthenticatedToolsRoute: typeof AuthenticatedToolsRoute
   AuthenticatedTraceabilityRoute: typeof AuthenticatedTraceabilityRoute
   AuthenticatedTrackingRoute: typeof AuthenticatedTrackingRoute
   AuthenticatedWasteReasonsRoute: typeof AuthenticatedWasteReasonsRoute
@@ -1116,20 +916,16 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedWorkInstructionsRoute: typeof AuthenticatedWorkInstructionsRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
   AuthenticatedBatchesBatchIdRoute: typeof AuthenticatedBatchesBatchIdRoute
-  AuthenticatedInspectionPlansPlanIdRoute: typeof AuthenticatedInspectionPlansPlanIdRoute
   AuthenticatedLinesLineIdRoute: typeof AuthenticatedLinesLineIdRoute
   AuthenticatedMachinesMachineIdRoute: typeof AuthenticatedMachinesMachineIdRoute
   AuthenticatedMaterialLotsLotIdRoute: typeof AuthenticatedMaterialLotsLotIdRoute
-  AuthenticatedNonconformanceNcIdRoute: typeof AuthenticatedNonconformanceNcIdRoute
   AuthenticatedRoutingRulesRuleIdRoute: typeof AuthenticatedRoutingRulesRuleIdRoute
   AuthenticatedStationsStationIdRoute: typeof AuthenticatedStationsStationIdRoute
   AuthenticatedUnitsUidRoute: typeof AuthenticatedUnitsUidRoute
   AuthenticatedWorkOrdersWoIdRoute: typeof AuthenticatedWorkOrdersWoIdRoute
-  AuthenticatedInspectionPlansIndexRoute: typeof AuthenticatedInspectionPlansIndexRoute
   AuthenticatedLinesIndexRoute: typeof AuthenticatedLinesIndexRoute
   AuthenticatedMachinesIndexRoute: typeof AuthenticatedMachinesIndexRoute
   AuthenticatedMaterialLotsIndexRoute: typeof AuthenticatedMaterialLotsIndexRoute
-  AuthenticatedNonconformanceIndexRoute: typeof AuthenticatedNonconformanceIndexRoute
   AuthenticatedRoutingRulesIndexRoute: typeof AuthenticatedRoutingRulesIndexRoute
   AuthenticatedStationsIndexRoute: typeof AuthenticatedStationsIndexRoute
   AuthenticatedWorkOrdersIndexRoute: typeof AuthenticatedWorkOrdersIndexRoute
@@ -1138,20 +934,14 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminLogRoute: AuthenticatedAdminLogRoute,
-  AuthenticatedAnalyticsRoute: AuthenticatedAnalyticsRoute,
   AuthenticatedApprovalsRoute: AuthenticatedApprovalsRoute,
   AuthenticatedAuditRoute: AuthenticatedAuditRoute,
-  AuthenticatedDowntimeRoute: AuthenticatedDowntimeRoute,
   AuthenticatedGenealogyRoute: AuthenticatedGenealogyRoute,
   AuthenticatedLiveRoute: AuthenticatedLiveRoute,
   AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
-  AuthenticatedQualityRoute: AuthenticatedQualityRoute,
   AuthenticatedRecallRoute: AuthenticatedRecallRoute,
   AuthenticatedReworkRoute: AuthenticatedReworkRoute,
-  AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
-  AuthenticatedTelemetryRoute: AuthenticatedTelemetryRoute,
-  AuthenticatedToolsRoute: AuthenticatedToolsRoute,
   AuthenticatedTraceabilityRoute: AuthenticatedTraceabilityRoute,
   AuthenticatedTrackingRoute: AuthenticatedTrackingRoute,
   AuthenticatedWasteReasonsRoute: AuthenticatedWasteReasonsRoute,
@@ -1159,22 +949,16 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedWorkInstructionsRoute: AuthenticatedWorkInstructionsRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
   AuthenticatedBatchesBatchIdRoute: AuthenticatedBatchesBatchIdRoute,
-  AuthenticatedInspectionPlansPlanIdRoute:
-    AuthenticatedInspectionPlansPlanIdRoute,
   AuthenticatedLinesLineIdRoute: AuthenticatedLinesLineIdRoute,
   AuthenticatedMachinesMachineIdRoute: AuthenticatedMachinesMachineIdRoute,
   AuthenticatedMaterialLotsLotIdRoute: AuthenticatedMaterialLotsLotIdRoute,
-  AuthenticatedNonconformanceNcIdRoute: AuthenticatedNonconformanceNcIdRoute,
   AuthenticatedRoutingRulesRuleIdRoute: AuthenticatedRoutingRulesRuleIdRoute,
   AuthenticatedStationsStationIdRoute: AuthenticatedStationsStationIdRoute,
   AuthenticatedUnitsUidRoute: AuthenticatedUnitsUidRoute,
   AuthenticatedWorkOrdersWoIdRoute: AuthenticatedWorkOrdersWoIdRoute,
-  AuthenticatedInspectionPlansIndexRoute:
-    AuthenticatedInspectionPlansIndexRoute,
   AuthenticatedLinesIndexRoute: AuthenticatedLinesIndexRoute,
   AuthenticatedMachinesIndexRoute: AuthenticatedMachinesIndexRoute,
   AuthenticatedMaterialLotsIndexRoute: AuthenticatedMaterialLotsIndexRoute,
-  AuthenticatedNonconformanceIndexRoute: AuthenticatedNonconformanceIndexRoute,
   AuthenticatedRoutingRulesIndexRoute: AuthenticatedRoutingRulesIndexRoute,
   AuthenticatedStationsIndexRoute: AuthenticatedStationsIndexRoute,
   AuthenticatedWorkOrdersIndexRoute: AuthenticatedWorkOrdersIndexRoute,

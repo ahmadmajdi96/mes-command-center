@@ -12,6 +12,8 @@ export const Route = createFileRoute("/_authenticated/rework")({
     { name: "description", content: "Rework tasks from rejected output, through re-inspection by QA." },
     { property: "og:title", content: "Rework Tasks · Cortanex MES" },
     { property: "og:description", content: "Rework and re-inspection." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ] }),
   component: ReworkPage,
 });
@@ -25,7 +27,7 @@ function ReworkPage() {
   const count = (s: string) => tasks.filter((t) => t.status === s).length;
   return (
     <div className="space-y-6">
-      <Link to="/quality" className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"><ArrowLeft className="h-3.5 w-3.5" /> Quality holds</Link>
+      <Link to="/" className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"><ArrowLeft className="h-3.5 w-3.5" /> Control Center</Link>
       <div>
         <h1 className="flex items-center gap-2 font-display text-2xl font-semibold"><RotateCcw className="h-5 w-5 text-primary" />Rework tasks</h1>
         <p className="text-sm text-muted-foreground">Rejected output sent back for rework. When a task is done it goes to the QA portal for re-inspection; the result comes back here.</p>

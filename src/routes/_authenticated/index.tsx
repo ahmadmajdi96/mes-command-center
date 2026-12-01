@@ -293,7 +293,6 @@ function Dashboard() {
               <h3 className="text-sm font-semibold">Andon Feed</h3>
               <p className="text-xs text-muted-foreground">{andon.filter((a) => a.level !== "info").length} active</p>
             </div>
-            <Link to="/analytics" search={{ view: "andon" }} className="text-xs text-primary hover:underline">View all →</Link>
           </div>
           <div className="space-y-2">
             {andon.length === 0 && <p className="text-xs text-muted-foreground">No active alerts in this scope.</p>}
@@ -309,7 +308,6 @@ function Dashboard() {
               <h3 className="text-sm font-semibold">Downtime — Pareto</h3>
               <p className="text-xs text-muted-foreground">{s.downtime.length} events · {oee.downMin} min</p>
             </div>
-            <Link to="/analytics" search={{ view: "pareto" }} className="text-xs text-primary hover:underline">View all →</Link>
           </div>
           <div className="h-56">
             {pareto.length === 0 ? <p className="grid h-full place-items-center text-xs text-muted-foreground">No downtime recorded.</p> : (
@@ -335,7 +333,6 @@ function Dashboard() {
               <h3 className="text-sm font-semibold">Stoppage Mix</h3>
               <p className="text-xs text-muted-foreground">Share of downtime minutes</p>
             </div>
-            <Link to="/analytics" search={{ view: "stoppage" }} className="text-xs text-primary hover:underline">View all →</Link>
           </div>
           <div className="h-44">
             {pareto.length === 0 ? <p className="grid h-full place-items-center text-xs text-muted-foreground">No downtime recorded.</p> : (
@@ -427,7 +424,7 @@ function AndonRow({ a }: { a: AndonItem }) {
   );
   const cls = `block rounded-lg border p-2.5 hover:ring-1 hover:ring-primary/40 ${color}`;
   if (a.link.kind === "station") return <Link to="/stations/$stationId" params={{ stationId: a.link.id }} className={cls}>{body}</Link>;
-  if (a.link.kind === "hold") return <Link to="/quality" className={cls}>{body}</Link>;
+  if (a.link.kind === "hold") return <div className={`block rounded-lg border p-2.5 ${color}`}>{body}</div>;
   return <Link to="/lines/$lineId" params={{ lineId: a.lineId }} className={cls}>{body}</Link>;
 }
 
@@ -450,7 +447,6 @@ function TemperatureCard({ since }: { since: number }) {
         </div>
         <div className="text-right">
           <span className={`font-mono text-xl font-semibold ${last?.ok === false ? "text-destructive" : "text-primary"}`}>{last ? `${last.v}${cur?.unit ?? ""}` : "—"}</span>
-          <Link to="/analytics" search={{ view: "temperature" }} className="block text-xs text-primary hover:underline">View all →</Link>
         </div>
       </div>
       <div className="h-52">

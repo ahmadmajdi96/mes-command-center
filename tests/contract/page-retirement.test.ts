@@ -4,6 +4,23 @@ import { KINDS } from "../../src/lib/record-kinds";
 import { existsSync } from "node:fs";
 
 describe("Retired UI pages", () => {
+  it.each(["downtime", "analytics", "tools", "telemetry", "inspection-plans", "nonconformance", "settings", "quality"])("visitors cannot open the retired %s page or its alerts", (root) => {
+    expect(activeNotificationLink(`/${root}/example?tab=details`)).toBeNull();
+    for (const suffix of [".tsx", ".index.tsx", ".$planId.tsx", ".$ncId.tsx"]) {
+      expect(existsSync(`src/routes/_authenticated/${root}${suffix}`)).toBe(false);
+    }
+  });
+  it("visitors cannot open retired tool and downtime record pages", () => {
+    for (const kind of ["tool", "downtime"]) {
+      expect(KINDS[kind]).toBeUndefined();
+      expect(activeNotificationLink(`/record/${kind}/example`)).toBeNull();
+    }
+  });
+  it("production retains downtime, tool, inspection and quality services", () => {
+    for (const file of ["src/lib/tools.ts", "src/lib/dashboard-metrics.ts", "src/lib/dash-feeds.ts", "src/lib/mes/quality.functions.ts", "src/routes/api/mes/v1/downtime.ts", "src/routes/api/mes/v1/quality-holds.ts"]) {
+      expect(existsSync(file)).toBe(true);
+    }
+  });
   it.each(RETIRED_PAGE_ROOTS)("does not navigate to retired %s alerts", (root) => {
     expect(activeNotificationLink(`/${root}`)).toBeNull();
     expect(activeNotificationLink(`/${root}/example?tab=details#record`)).toBeNull();

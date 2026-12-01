@@ -10,12 +10,12 @@ export type DocSection = {
 export const documentation: DocSection[] = [
   {
     id: "overview", title: "System overview & boundaries", category: "Foundations",
-    summary: "Cortanex MES connects production execution and evidence in a company-scoped manufacturing workspace. Master Data, ERP Contract, Maintenance & QA Portals, Integration Health, People & Access and Roles & Permissions management pages are retired as of 8 November 2026. Their data, integration services and access enforcement remain intact; earlier workflows and screenshots for these pages are historical references.",
+    summary: "Cortanex MES connects production execution and evidence in a company-scoped manufacturing workspace. As of 1 December 2026, Andon / Downtime, Plant Analytics, Tools, Telemetry, Inspection Plans, Nonconformance, Settings and Quality Holds pages and details are retired, alongside previously retired management pages. Shared production data, integration services, configuration, permissions and quality/tool safeguards remain intact. Earlier workflows and screenshots for retired screens are historical references.",
     paragraphs: ["Scope update — 8 November 2026: Operator Console, Operator App (mobile), HMI Runtime, Operator Apps and Step Templates pages have been removed, including station-specific runtime pages. Their data, shared execution services, permissions and integration contracts remain intact. Earlier screenshots and workflows for these screens are historical references, not currently available pages.", "Scope update — 25 October 2026: Planning and Workforce pages and navigation have been removed. Their products, recipes, orders, inventory, people, assignments, certifications and shift data, shared services and integration contracts remain available to PMS. Earlier screenshots and workflows describing those management screens are historical references, not currently available pages.", "Screenshots are actual captures of the demonstration environment; their quantities, dates, alerts and equipment statuses are examples, not recommended production settings. A screen capture demonstrates presentation, not a completed acceptance test.", "The MES manages production execution and records quality evidence. Maintenance work management and QA disposition remain in external portals. The MES exchanges requests and results with those portals; it is not a replacement for either system.", "Use the retained Work Orders screens for execution, and Product Tracking and order trace records for production evidence. Work-order recipe execution and production-order operations are related but are not interchangeable records."],
     flow: ["ERP / master data", "Plan & release", "Station execution", "Materials & output", "Reports / ERP results"],
     tables: [{ title: "Primary audiences", columns: ["Audience", "Responsibility", "Starting pages"], rows: [
       ["Operator", "Run assigned work-order steps and review station context", "Work Orders · Stations"],
-      ["Supervisor", "Resolve operational blockers and review requests and output", "Production Lines · Andon / Downtime · Approvals · Traceability"],
+      ["Supervisor", "Review operational blockers, requests and output", "Production Lines · Approvals · Traceability"],
       ["Administrator", "Review equipment configuration and access-change evidence", "Machines · Admin Activity"],
       ["QA / Maintenance partner", "Return signed inspection, disposition and hold-release events", "External portal → signed inbound endpoint"],
     ] }],
@@ -54,7 +54,7 @@ export const documentation: DocSection[] = [
     flow:["Sign in", "Pick a menu section", "Open a list", "Open a record detail", "Act or export"],
     summary: "A page-by-page map of navigation, responsibilities and related detail views.",
     tables: [{title:"Overview",columns:["Page / URL","Purpose","Related workflow"],rows:[
-      ["Control Center · /", "Plant/shift/time filters, OEE, trends, live activity", "Drill into a line, order or analytics view"],
+      ["Control Center · /", "Plant/shift/time filters, OEE, trends, live activity", "Drill into a line or work order"],
       ["Production Lines · /lines", "Filter, create/export lines, view station flow and staffing", "/lines/{lineId} → station / current work order"],
       ["Stations · /stations · Live Shop Floor · /live", "Station context, live progress and activity", "/stations/{stationId} → station details"],
     ]},{title:"Execution & monitoring",columns:["Page / URL","Purpose","Related workflow"],rows:[
@@ -64,18 +64,15 @@ export const documentation: DocSection[] = [
       ["Work in Progress · /wip", "Locations, age, move, split, merge and reconciliation", "Batch lineage and movement history"],
       ["Recall Report · /recall", "Where a selected lot came from and went", "Review and export affected records"],
       ["Rework Tasks · /rework", "Rework execution and re-inspection handoff", "External QA result completes the handoff"],
-      ["Work Instructions · /work-instructions · Tools · /tools", "Controlled instructions and tool readiness", "Instruction acknowledgment and tool-use evidence"],
+      ["Work Instructions · /work-instructions", "Controlled instructions", "Instruction acknowledgment in execution"],
       ["Approvals & Signatures · /approvals", "Requests, independent decisions and signatures", "Release · scrap · skip · version-change governance"],
-      ["Andon / Downtime · /downtime", "Downtime reasons and open calls", "Acknowledge / resolve with operational context"],
-      ["Plant Analytics · /analytics · Telemetry · /telemetry", "Downtime breakdowns and recorded signals", "Use filters and investigate source records"],
-      ["Quality Holds · /quality · Nonconformance · /nonconformance", "Production blockers and QA handoff", "/nonconformance/{ncId} → decision/evidence"],
-      ["Inspection Plans · /inspection-plans · Routing Rules · /routing-rules", "Step sampling and conditional routing", "Inspection results / rework / holds / skip rules"],
+      ["Routing Rules · /routing-rules", "Conditional routing", "Inspection results / rework / holds / skip rules"],
       ["Waste Reasons · /waste-reasons", "Selectable classification of losses", "Waste recording in execution"],
     ]},{title:"Platform",columns:["Page / URL","Purpose","Related workflow"],rows:[
       ["Machines · /machines", "Configuration, protocol mappings and safety status", "/machines/{machineId} → test / sign-off / commands"],
       ["Audit Log · /audit · Admin Activity · /admin-log", "Production and access-change history", "Traceability export"],
       ["Notifications · /notifications", "Alerts, read state, preferences and filters", "Open alert → related record"],
-      ["Settings · /settings · Profile · /profile", "Environment information, identity and personal PIN", "Sign-in and operator switching"],
+      ["Profile · /profile", "Identity and personal PIN", "Sign-in and operator switching"],
       ["Technical Documentation · /documentation", "This guide, screenshot gallery and workflow reference", "Search topics, view diagrams, print the guide"],
       ["Record details · /record/{kind}/{id}", "Config-driven detail pages for simple list records", "Back navigation, related records and history"],
     ]}],

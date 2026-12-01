@@ -4,7 +4,6 @@ import { FileText, Printer } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { KINDS } from "@/lib/record-kinds";
 import { PageHead, Field, ghost } from "@/components/qp-ui";
-import { useMes } from "@/lib/mes-store";
 
 export const Route = createFileRoute("/_authenticated/record/$kind/$id")({
   beforeLoad: ({ params }) => { if (!KINDS[params.kind]) throw notFound(); },
@@ -48,9 +47,7 @@ function GenericRecord({ kind, id }: { kind: string; id: string }) {
     },
   });
   if (!cfg) return <div className="p-8 text-sm text-muted-foreground">Unknown record type. <Link to="/" className="text-primary">Home</Link></div>;
-  const store = useMes();
-  // downtime also lives in the live shop-floor feed; fall back to it
-  const row = main.data ?? (kind === "downtime" ? (store.downtime.find((d) => d.id === id) as unknown as Record<string, unknown> | undefined) ?? null : null);
+  const row = main.data ?? null;
   // waste events store the reason code, not its id
   const fkValue = (r: { fk: string }) => (kind === "waste_reason" && r.fk === "reason_code" ? String(row?.code ?? "") : id);
 
