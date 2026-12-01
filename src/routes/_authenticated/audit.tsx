@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useMes } from "@/lib/mes-store";
 import type { AuditEntity, AuditEntry } from "@/lib/mes-data";
-import { History, Search, Filter, ChevronDown } from "lucide-react";
+import { History, Filter, ChevronDown } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/audit")({
   head: () => ({
@@ -43,26 +43,20 @@ function fmtValue(v: any): string {
 
 function AuditPage() {
   const store = useMes();
-  const [q, setQ] = useState("");
   const [entity, setEntity] = useState<typeof entities[number]>("all");
   const [openId, setOpenId] = useState<string | null>(null);
 
   const filtered = useMemo(() => {
-    return store.audit.filter((e) => {
-      if (entity !== "all" && e.entity !== entity) return false;
-      if (!q) return true;
-      const s = q.toLowerCase();
-      return e.summary.toLowerCase().includes(s)
-        || e.actorName.toLowerCase().includes(s)
-        || e.entityId.toLowerCase().includes(s)
-        || e.id.toLowerCase().includes(s);
-    });
-  }, [store.audit, q, entity]);
+    return entity === "all" ? store.audit : store.audit.filter((e) => e.entity === entity);
+  }, [store.audit, entity]);
 
-  const lc = useListControls(filtered, { exportName: "audit", dateKey: "at" as never });
+  const lc = useListControls(filtered, {
+    searchKeys: ["summary", "actorName", "entityId", "id"],
+    exportName: "audit",
+    dateKey: "at" as never,
+  });
   return (
     <div className="space-y-6">
-      {lc.toolbar}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl font-semibold tracking-tight">Audit Log</h1>
@@ -72,22 +66,14 @@ function AuditPage() {
         </div>
       </div>
 
-      {/* Filters */}
-      <div className="glass-panel flex flex-wrap items-center gap-3 rounded-2xl p-3">
-        <div className="relative min-w-[220px] flex-1">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Search by actor, entity ID, summary…"
-            className="h-9 w-full rounded-lg border border-border/60 bg-card/60 pl-8 pr-3 text-sm focus:border-primary/50 focus:outline-none"
-          />
-        </div>
-        <div className="flex items-center gap-1.5">
+      {/* Timeline */}
+      <div className="glass-panel rounded-2xl p-5">
+        <div className="flex flex-wrap items-center gap-2">
           <Filter className="h-3.5 w-3.5 text-muted-foreground" />
           <select
             value={entity}
             onChange={(e) => setEntity(e.target.value as any)}
+            aria-label="Filter by entity"
             className="h-9 rounded-md border border-border/60 bg-card/60 px-2 text-xs"
           >
             {entities.map((e) => (
@@ -95,11 +81,8 @@ function AuditPage() {
             ))}
           </select>
         </div>
-      </div>
-
-      {/* Timeline */}
-      <div className="glass-panel overflow-hidden rounded-2xl">
-        <div className="overflow-x-auto">
+        <div className="mt-3">{lc.toolbar}</div>
+        <div className="mt-3 overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-card/60 text-[10px] uppercase tracking-wider text-muted-foreground">
               <tr>
@@ -126,8 +109,8 @@ function AuditPage() {
             </tbody>
           </table>
         </div>
+        <div className="mt-3">{lc.pager}</div>
       </div>
-      {lc.pager}
     </div>
   );
 }

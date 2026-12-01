@@ -270,11 +270,7 @@ function LivePage() {
                         return (
                           <div key={s.id} className="flex items-stretch gap-1">
                             <div className={`flex w-56 shrink-0 flex-col rounded-lg border bg-card/60 transition hover:border-primary/50 ${ring}`}>
-                              <Link
-                                to="/stations/$stationId"
-                                params={{ stationId: s.id }}
-                                className="block p-2.5"
-                              >
+                              <div className="block p-2.5">
                                 <div className="flex items-start justify-between">
                                   <div className="flex items-center gap-1 text-[10px] uppercase tracking-wider text-muted-foreground">
                                     <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
@@ -311,7 +307,7 @@ function LivePage() {
                                     <span className="text-warning">unassigned</span>
                                   )}
                                 </div>
-                              </Link>
+                              </div>
 
                               {hasCommands && (
                                 <div className="border-t border-border/40 p-1.5">

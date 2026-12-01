@@ -1,12 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useMes } from "@/lib/mes-store";
-import type { LineStatus, ProductionLine } from "@/lib/mes-data";
+import type { LineStatus } from "@/lib/mes-data";
 import { StatusPill } from "@/components/status-pill";
 import { ResponsiveContainer, RadialBar, RadialBarChart, PolarAngleAxis } from "recharts";
-import { Factory, Plus, Pencil, ArrowRight, Cpu, Hand, SlidersHorizontal } from "lucide-react";
-import { EntityFormDialog, type Field } from "@/components/crud/entity-form-dialog";
-import { ConfirmDelete } from "@/components/crud/confirm-delete";
+import { Factory, ArrowRight, Cpu, Hand, SlidersHorizontal } from "lucide-react";
 import { useListControls } from "@/components/list-controls";
 import { LineOperatorAssignments } from "@/components/line-operator-assignments";
 import { Button } from "@/components/ui/button";
@@ -15,35 +13,15 @@ export const Route = createFileRoute("/_authenticated/lines/")({
   head: () => ({
     meta: [
       { title: "Production Lines · Cortanex MES" },
-      { name: "description", content: "Create, search, export and monitor production lines, stations, work orders and assigned operators." },
+      { name: "description", content: "Monitor, search and export production lines, stations, work orders and assigned operators." },
       { property: "og:title", content: "Production Lines · Cortanex MES" },
-      { property: "og:description", content: "Create, search, export and monitor production lines, stations, work orders and assigned operators." },
+      { property: "og:description", content: "Monitor, search and export production lines, stations, work orders and assigned operators." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
   }),
   component: LinesPage,
 });
-
-const createFields: Field[] = [
-  { name: "name", label: "Line name", type: "text", required: true, span: 2, placeholder: "Primary Packaging Line", description: "A clear shop-floor name. The line ID is generated automatically." },
-  { name: "plant", label: "Plant", type: "text", required: true, span: 2, placeholder: "Plant 01 — Riyadh", description: "The facility where this line operates." },
-  { name: "status", label: "Initial status", type: "select", required: true, description: "Set the line's state when it is first created.", options: [
-    { value: "running", label: "Running" }, { value: "idle", label: "Idle" },
-    { value: "down", label: "Down" }, { value: "changeover", label: "Changeover" },
-  ] },
-  { name: "target", label: "Production target", type: "number", required: true, description: "Planned quantity for the active production window." },
-];
-
-const editFields: Field[] = [
-  { name: "name", label: "Line name", type: "text", required: true, span: 2 },
-  { name: "plant", label: "Plant", type: "text", required: true, span: 2 },
-  { name: "status", label: "Status", type: "select", required: true, options: [
-    { value: "running", label: "Running" }, { value: "idle", label: "Idle" },
-    { value: "down", label: "Down" }, { value: "changeover", label: "Changeover" },
-  ] },
-  { name: "target", label: "Production target", type: "number", required: true },
-];
 
 function LinesPage() {
   const store = useMes();
@@ -68,44 +46,25 @@ function LinesPage() {
           <h1 className="font-display text-2xl font-semibold tracking-tight">Production Lines</h1>
           <p className="text-sm text-muted-foreground">{store.lines.length} lines · {store.stations.length} stations monitored · {lc.filtered.length} shown</p>
         </div>
-        <EntityFormDialog<ProductionLine>
-          title="New Production Line"
-          description="Live performance values are populated by the connected external service."
-          fields={createFields}
-          initial={{ status: "idle", target: 0 } as any}
-          onSubmit={(values) => store.createLine({
-            name: values.name,
-            plant: values.plant,
-            status: values.status,
-            target: Number(values.target) || 0,
-            oee: 0,
-            availability: 0,
-            performance: 0,
-            quality: 0,
-            output: 0,
-            uptime: "—",
-          })}
-          trigger={<Button size="sm"><Plus /> New Line</Button>}
-        />
       </div>
 
-      {lc.toolbar}
-      <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border/60 bg-card/40 p-3">
-        <SlidersHorizontal className="h-4 w-4 text-muted-foreground" />
-        <select value={plant} onChange={(event) => setPlant(event.target.value)} aria-label="Filter by plant" className="h-9 min-w-48 rounded-md border border-border/60 bg-background px-2 text-xs">
-          <option value="all">All plants</option>
-          {plants.map((value) => <option key={value} value={value}>{value}</option>)}
-        </select>
-        <select value={status} onChange={(event) => setStatus(event.target.value as "all" | LineStatus)} aria-label="Filter by status" className="h-9 rounded-md border border-border/60 bg-background px-2 text-xs">
-          <option value="all">All statuses</option>
-          <option value="running">Running</option><option value="idle">Idle</option><option value="down">Down</option><option value="changeover">Changeover</option>
-        </select>
-        <select value={workOrder} onChange={(event) => setWorkOrder(event.target.value)} aria-label="Filter by work order" className="h-9 rounded-md border border-border/60 bg-background px-2 text-xs">
-          <option value="all">All work-order states</option><option value="active">With current WO</option><option value="none">Without current WO</option>
-        </select>
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border/60 bg-card/40 p-3">
+          <SlidersHorizontal className="h-4 w-4 text-muted-foreground" />
+          <select value={plant} onChange={(event) => setPlant(event.target.value)} aria-label="Filter by plant" className="h-9 min-w-48 rounded-md border border-border/60 bg-background px-2 text-xs">
+            <option value="all">All plants</option>
+            {plants.map((value) => <option key={value} value={value}>{value}</option>)}
+          </select>
+          <select value={status} onChange={(event) => setStatus(event.target.value as "all" | LineStatus)} aria-label="Filter by status" className="h-9 rounded-md border border-border/60 bg-background px-2 text-xs">
+            <option value="all">All statuses</option>
+            <option value="running">Running</option><option value="idle">Idle</option><option value="down">Down</option><option value="changeover">Changeover</option>
+          </select>
+          <select value={workOrder} onChange={(event) => setWorkOrder(event.target.value)} aria-label="Filter by work order" className="h-9 rounded-md border border-border/60 bg-background px-2 text-xs">
+            <option value="all">All work-order states</option><option value="active">With current WO</option><option value="none">Without current WO</option>
+          </select>
+        </div>
+        {lc.toolbar}
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {lc.visible.map((line) => {
           const lineStations = store.stations.filter((station) => station.lineId === line.id).sort((a, b) => a.sequence - b.sequence);
           const automatic = lineStations.filter((station) => station.type === "automatic").length;
@@ -143,15 +102,12 @@ function LinesPage() {
 
               <div className="mt-3 flex items-center justify-between gap-2">
                 <Button asChild size="sm" variant="outline"><Link to="/lines/$lineId" params={{ lineId: line.id }}>Open live view <ArrowRight /></Link></Button>
-                <div className="flex gap-1.5">
-                  <EntityFormDialog<ProductionLine> title="Edit Line" fields={editFields} initial={line} onSubmit={(values) => store.updateLine(line.id, values)} trigger={<Button size="icon" variant="outline" title={`Edit ${line.name}`}><Pencil /></Button>} />
-                  <ConfirmDelete label={`Delete ${line.id}`} onConfirm={() => store.deleteLine(line.id)} />
-                </div>
               </div>
             </article>
           );
         })}
         {lc.visible.length === 0 && <div className="col-span-full rounded-lg border border-dashed border-border/60 p-10 text-center text-sm text-muted-foreground">No production lines match these filters.</div>}
+      </div>
       </div>
       {lc.pager}
     </div>

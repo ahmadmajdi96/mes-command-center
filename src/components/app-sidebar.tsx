@@ -7,19 +7,18 @@ import {
   AlertOctagon,
   Activity,
   ShieldCheck,
-
-
   Boxes,
   ListChecks,
   History,
   Radio,
-  Cpu,
   Package,
-  CalendarDays,
   ScanLine,
-  ClipboardCheck,
   Trash2,
   BookOpen,
+  RotateCcw,
+  Waypoints,
+  ShieldAlert,
+  Bell,
 } from "lucide-react";
 import {
   Sidebar,
@@ -37,7 +36,6 @@ import {
 export const overview = [
   { title: "Control Center", url: "/", icon: LayoutDashboard },
   { title: "Production Lines", url: "/lines", icon: Factory },
-  { title: "Stations", url: "/stations", icon: Cpu },
   { title: "Live Shop Floor", url: "/live", icon: Radio },
 ];
 
@@ -46,26 +44,24 @@ export const execution = [
   { title: "Product Tracking", url: "/tracking", icon: ScanLine },
   { title: "Genealogy", url: "/genealogy", icon: GitBranch },
   { title: "Work in Progress", url: "/wip", icon: Boxes },
-  { title: "Material Lots", url: "/material-lots", icon: Boxes },
+  { title: "Material Lots", url: "/material-lots", icon: Package },
   { title: "Recall Report", url: "/recall", icon: AlertOctagon },
-  { title: "Rework Tasks", url: "/rework", icon: GitBranch },
+  { title: "Rework Tasks", url: "/rework", icon: RotateCcw },
   { title: "Work Instructions", url: "/work-instructions", icon: ListChecks },
   { title: "Approvals & Signatures", url: "/approvals", icon: ShieldCheck },
 ];
 
 export const monitoring = [
-  { title: "Routing Rules", url: "/routing-rules", icon: GitBranch },
+  { title: "Routing Rules", url: "/routing-rules", icon: Waypoints },
   { title: "Waste Reasons", url: "/waste-reasons", icon: Trash2 },
 ];
 
 export const platform = [
-  { title: "Machines", url: "/machines", icon: Activity },
   { title: "Traceability", url: "/traceability", icon: Activity },
   { title: "Audit Log", url: "/audit", icon: History },
-  { title: "Admin Activity", url: "/admin-log", icon: History },
-  { title: "Notifications", url: "/notifications", icon: Radio },
+  { title: "Admin Activity", url: "/admin-log", icon: ShieldAlert },
+  { title: "Notifications", url: "/notifications", icon: Bell },
   { title: "Technical Documentation", url: "/documentation", icon: BookOpen },
-
 ];
 
 export function AppSidebar() {

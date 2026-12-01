@@ -39,8 +39,6 @@ type Src = {
 
 const SOURCES: Src[] = [
   { group: "Lines", table: "lines", cols: "id,name,plant,status", search: ["id", "name"], title: (r) => `${r.id} · ${r.name}`, sub: (r) => `${r.plant ?? ""} · ${r.status}`, path: (r) => `/lines/${r.id}` },
-  { group: "Stations", table: "stations", cols: "id,name,line_id,status", search: ["id", "name"], title: (r) => `${r.id} · ${r.name}`, sub: (r) => `${r.line_id} · ${r.status}`, path: (r) => `/stations/${r.id}` },
-  { group: "Machines", table: "machines", cols: "id,name,protocol,status", search: ["id", "name"], title: (r) => `${r.id} · ${r.name}`, sub: (r) => `${r.protocol} · ${r.status}`, path: (r) => `/machines/${r.id}` },
   { group: "Material lots", table: "material_lots", cols: "id,lot_number,name,sku,status", search: ["id", "lot_number", "name", "sku"], title: (r) => `${r.lot_number} · ${r.name ?? r.sku}`, sub: (r) => r.status, path: (r) => `/material-lots/${r.id}` },
   { group: "Approvals", table: "approval_requests", cols: "id,kind,summary,status", search: ["summary", "ref_id"], title: (r) => r.summary ?? r.id, sub: (r) => `${r.kind} · ${r.status}`, path: (r) => `/record/approval/${r.id}` },
 ];
@@ -98,7 +96,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
   return (
     <CommandDialog open={open} onOpenChange={onOpenChange}>
       <CommandInput
-        placeholder="Search lots, lines, stations, machines, pages…"
+        placeholder="Search lots, lines, approvals, pages…"
         value={query}
         onValueChange={setQuery}
       />

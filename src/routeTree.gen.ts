@@ -31,14 +31,10 @@ import { Route as AuthenticatedWorkInstructionsRouteImport } from './routes/_aut
 import { Route as AuthenticatedBatchesBatchIdRouteImport } from './routes/_authenticated/batches.$batchId'
 import { Route as AuthenticatedLinesIndexRouteImport } from './routes/_authenticated/lines.index'
 import { Route as AuthenticatedLinesLineIdRouteImport } from './routes/_authenticated/lines.$lineId'
-import { Route as AuthenticatedMachinesIndexRouteImport } from './routes/_authenticated/machines.index'
-import { Route as AuthenticatedMachinesMachineIdRouteImport } from './routes/_authenticated/machines.$machineId'
 import { Route as AuthenticatedMaterialLotsIndexRouteImport } from './routes/_authenticated/material-lots.index'
 import { Route as AuthenticatedMaterialLotsLotIdRouteImport } from './routes/_authenticated/material-lots.$lotId'
 import { Route as AuthenticatedRoutingRulesIndexRouteImport } from './routes/_authenticated/routing-rules.index'
 import { Route as AuthenticatedRoutingRulesRuleIdRouteImport } from './routes/_authenticated/routing-rules.$ruleId'
-import { Route as AuthenticatedStationsIndexRouteImport } from './routes/_authenticated/stations.index'
-import { Route as AuthenticatedStationsStationIdRouteImport } from './routes/_authenticated/stations.$stationId'
 import { Route as AuthenticatedUnitsUidRouteImport } from './routes/_authenticated/units.$uid'
 import { Route as AuthenticatedWorkOrdersIndexRouteImport } from './routes/_authenticated/work-orders.index'
 import { Route as AuthenticatedWorkOrdersWoIdRouteImport } from './routes/_authenticated/work-orders.$woId'
@@ -169,18 +165,6 @@ const AuthenticatedLinesLineIdRoute =
     path: '/lines/$lineId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedMachinesIndexRoute =
-  AuthenticatedMachinesIndexRouteImport.update({
-    id: '/machines/',
-    path: '/machines/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedMachinesMachineIdRoute =
-  AuthenticatedMachinesMachineIdRouteImport.update({
-    id: '/machines/$machineId',
-    path: '/machines/$machineId',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
 const AuthenticatedMaterialLotsIndexRoute =
   AuthenticatedMaterialLotsIndexRouteImport.update({
     id: '/material-lots/',
@@ -203,18 +187,6 @@ const AuthenticatedRoutingRulesRuleIdRoute =
   AuthenticatedRoutingRulesRuleIdRouteImport.update({
     id: '/routing-rules/$ruleId',
     path: '/routing-rules/$ruleId',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedStationsIndexRoute =
-  AuthenticatedStationsIndexRouteImport.update({
-    id: '/stations/',
-    path: '/stations/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedStationsStationIdRoute =
-  AuthenticatedStationsStationIdRouteImport.update({
-    id: '/stations/$stationId',
-    path: '/stations/$stationId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedUnitsUidRoute = AuthenticatedUnitsUidRouteImport.update({
@@ -314,17 +286,13 @@ export interface FileRoutesByFullPath {
   '/work-instructions': typeof AuthenticatedWorkInstructionsRoute
   '/batches/$batchId': typeof AuthenticatedBatchesBatchIdRoute
   '/lines/$lineId': typeof AuthenticatedLinesLineIdRoute
-  '/machines/$machineId': typeof AuthenticatedMachinesMachineIdRoute
   '/material-lots/$lotId': typeof AuthenticatedMaterialLotsLotIdRoute
   '/routing-rules/$ruleId': typeof AuthenticatedRoutingRulesRuleIdRoute
-  '/stations/$stationId': typeof AuthenticatedStationsStationIdRoute
   '/units/$uid': typeof AuthenticatedUnitsUidRoute
   '/work-orders/$woId': typeof AuthenticatedWorkOrdersWoIdRoute
   '/lines/': typeof AuthenticatedLinesIndexRoute
-  '/machines/': typeof AuthenticatedMachinesIndexRoute
   '/material-lots/': typeof AuthenticatedMaterialLotsIndexRoute
   '/routing-rules/': typeof AuthenticatedRoutingRulesIndexRoute
-  '/stations/': typeof AuthenticatedStationsIndexRoute
   '/work-orders/': typeof AuthenticatedWorkOrdersIndexRoute
   '/record/$kind/$id': typeof AuthenticatedRecordKindIdRoute
   '/api/mes/v1/downtime': typeof ApiMesV1DowntimeRoute
@@ -359,17 +327,13 @@ export interface FileRoutesByTo {
   '/': typeof AuthenticatedIndexRoute
   '/batches/$batchId': typeof AuthenticatedBatchesBatchIdRoute
   '/lines/$lineId': typeof AuthenticatedLinesLineIdRoute
-  '/machines/$machineId': typeof AuthenticatedMachinesMachineIdRoute
   '/material-lots/$lotId': typeof AuthenticatedMaterialLotsLotIdRoute
   '/routing-rules/$ruleId': typeof AuthenticatedRoutingRulesRuleIdRoute
-  '/stations/$stationId': typeof AuthenticatedStationsStationIdRoute
   '/units/$uid': typeof AuthenticatedUnitsUidRoute
   '/work-orders/$woId': typeof AuthenticatedWorkOrdersWoIdRoute
   '/lines': typeof AuthenticatedLinesIndexRoute
-  '/machines': typeof AuthenticatedMachinesIndexRoute
   '/material-lots': typeof AuthenticatedMaterialLotsIndexRoute
   '/routing-rules': typeof AuthenticatedRoutingRulesIndexRoute
-  '/stations': typeof AuthenticatedStationsIndexRoute
   '/work-orders': typeof AuthenticatedWorkOrdersIndexRoute
   '/record/$kind/$id': typeof AuthenticatedRecordKindIdRoute
   '/api/mes/v1/downtime': typeof ApiMesV1DowntimeRoute
@@ -406,17 +370,13 @@ export interface FileRoutesById {
   '/_authenticated/': typeof AuthenticatedIndexRoute
   '/_authenticated/batches/$batchId': typeof AuthenticatedBatchesBatchIdRoute
   '/_authenticated/lines/$lineId': typeof AuthenticatedLinesLineIdRoute
-  '/_authenticated/machines/$machineId': typeof AuthenticatedMachinesMachineIdRoute
   '/_authenticated/material-lots/$lotId': typeof AuthenticatedMaterialLotsLotIdRoute
   '/_authenticated/routing-rules/$ruleId': typeof AuthenticatedRoutingRulesRuleIdRoute
-  '/_authenticated/stations/$stationId': typeof AuthenticatedStationsStationIdRoute
   '/_authenticated/units/$uid': typeof AuthenticatedUnitsUidRoute
   '/_authenticated/work-orders/$woId': typeof AuthenticatedWorkOrdersWoIdRoute
   '/_authenticated/lines/': typeof AuthenticatedLinesIndexRoute
-  '/_authenticated/machines/': typeof AuthenticatedMachinesIndexRoute
   '/_authenticated/material-lots/': typeof AuthenticatedMaterialLotsIndexRoute
   '/_authenticated/routing-rules/': typeof AuthenticatedRoutingRulesIndexRoute
-  '/_authenticated/stations/': typeof AuthenticatedStationsIndexRoute
   '/_authenticated/work-orders/': typeof AuthenticatedWorkOrdersIndexRoute
   '/_authenticated/record/$kind/$id': typeof AuthenticatedRecordKindIdRoute
   '/api/mes/v1/downtime': typeof ApiMesV1DowntimeRoute
@@ -453,17 +413,13 @@ export interface FileRouteTypes {
     | '/work-instructions'
     | '/batches/$batchId'
     | '/lines/$lineId'
-    | '/machines/$machineId'
     | '/material-lots/$lotId'
     | '/routing-rules/$ruleId'
-    | '/stations/$stationId'
     | '/units/$uid'
     | '/work-orders/$woId'
     | '/lines/'
-    | '/machines/'
     | '/material-lots/'
     | '/routing-rules/'
-    | '/stations/'
     | '/work-orders/'
     | '/record/$kind/$id'
     | '/api/mes/v1/downtime'
@@ -498,17 +454,13 @@ export interface FileRouteTypes {
     | '/'
     | '/batches/$batchId'
     | '/lines/$lineId'
-    | '/machines/$machineId'
     | '/material-lots/$lotId'
     | '/routing-rules/$ruleId'
-    | '/stations/$stationId'
     | '/units/$uid'
     | '/work-orders/$woId'
     | '/lines'
-    | '/machines'
     | '/material-lots'
     | '/routing-rules'
-    | '/stations'
     | '/work-orders'
     | '/record/$kind/$id'
     | '/api/mes/v1/downtime'
@@ -544,17 +496,13 @@ export interface FileRouteTypes {
     | '/_authenticated/'
     | '/_authenticated/batches/$batchId'
     | '/_authenticated/lines/$lineId'
-    | '/_authenticated/machines/$machineId'
     | '/_authenticated/material-lots/$lotId'
     | '/_authenticated/routing-rules/$ruleId'
-    | '/_authenticated/stations/$stationId'
     | '/_authenticated/units/$uid'
     | '/_authenticated/work-orders/$woId'
     | '/_authenticated/lines/'
-    | '/_authenticated/machines/'
     | '/_authenticated/material-lots/'
     | '/_authenticated/routing-rules/'
-    | '/_authenticated/stations/'
     | '/_authenticated/work-orders/'
     | '/_authenticated/record/$kind/$id'
     | '/api/mes/v1/downtime'
@@ -742,20 +690,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedLinesLineIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/machines/': {
-      id: '/_authenticated/machines/'
-      path: '/machines'
-      fullPath: '/machines/'
-      preLoaderRoute: typeof AuthenticatedMachinesIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/machines/$machineId': {
-      id: '/_authenticated/machines/$machineId'
-      path: '/machines/$machineId'
-      fullPath: '/machines/$machineId'
-      preLoaderRoute: typeof AuthenticatedMachinesMachineIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/material-lots/': {
       id: '/_authenticated/material-lots/'
       path: '/material-lots'
@@ -782,20 +716,6 @@ declare module '@tanstack/react-router' {
       path: '/routing-rules/$ruleId'
       fullPath: '/routing-rules/$ruleId'
       preLoaderRoute: typeof AuthenticatedRoutingRulesRuleIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/stations/': {
-      id: '/_authenticated/stations/'
-      path: '/stations'
-      fullPath: '/stations/'
-      preLoaderRoute: typeof AuthenticatedStationsIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/stations/$stationId': {
-      id: '/_authenticated/stations/$stationId'
-      path: '/stations/$stationId'
-      fullPath: '/stations/$stationId'
-      preLoaderRoute: typeof AuthenticatedStationsStationIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/units/$uid': {
@@ -917,17 +837,13 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
   AuthenticatedBatchesBatchIdRoute: typeof AuthenticatedBatchesBatchIdRoute
   AuthenticatedLinesLineIdRoute: typeof AuthenticatedLinesLineIdRoute
-  AuthenticatedMachinesMachineIdRoute: typeof AuthenticatedMachinesMachineIdRoute
   AuthenticatedMaterialLotsLotIdRoute: typeof AuthenticatedMaterialLotsLotIdRoute
   AuthenticatedRoutingRulesRuleIdRoute: typeof AuthenticatedRoutingRulesRuleIdRoute
-  AuthenticatedStationsStationIdRoute: typeof AuthenticatedStationsStationIdRoute
   AuthenticatedUnitsUidRoute: typeof AuthenticatedUnitsUidRoute
   AuthenticatedWorkOrdersWoIdRoute: typeof AuthenticatedWorkOrdersWoIdRoute
   AuthenticatedLinesIndexRoute: typeof AuthenticatedLinesIndexRoute
-  AuthenticatedMachinesIndexRoute: typeof AuthenticatedMachinesIndexRoute
   AuthenticatedMaterialLotsIndexRoute: typeof AuthenticatedMaterialLotsIndexRoute
   AuthenticatedRoutingRulesIndexRoute: typeof AuthenticatedRoutingRulesIndexRoute
-  AuthenticatedStationsIndexRoute: typeof AuthenticatedStationsIndexRoute
   AuthenticatedWorkOrdersIndexRoute: typeof AuthenticatedWorkOrdersIndexRoute
   AuthenticatedRecordKindIdRoute: typeof AuthenticatedRecordKindIdRoute
 }
@@ -950,17 +866,13 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
   AuthenticatedBatchesBatchIdRoute: AuthenticatedBatchesBatchIdRoute,
   AuthenticatedLinesLineIdRoute: AuthenticatedLinesLineIdRoute,
-  AuthenticatedMachinesMachineIdRoute: AuthenticatedMachinesMachineIdRoute,
   AuthenticatedMaterialLotsLotIdRoute: AuthenticatedMaterialLotsLotIdRoute,
   AuthenticatedRoutingRulesRuleIdRoute: AuthenticatedRoutingRulesRuleIdRoute,
-  AuthenticatedStationsStationIdRoute: AuthenticatedStationsStationIdRoute,
   AuthenticatedUnitsUidRoute: AuthenticatedUnitsUidRoute,
   AuthenticatedWorkOrdersWoIdRoute: AuthenticatedWorkOrdersWoIdRoute,
   AuthenticatedLinesIndexRoute: AuthenticatedLinesIndexRoute,
-  AuthenticatedMachinesIndexRoute: AuthenticatedMachinesIndexRoute,
   AuthenticatedMaterialLotsIndexRoute: AuthenticatedMaterialLotsIndexRoute,
   AuthenticatedRoutingRulesIndexRoute: AuthenticatedRoutingRulesIndexRoute,
-  AuthenticatedStationsIndexRoute: AuthenticatedStationsIndexRoute,
   AuthenticatedWorkOrdersIndexRoute: AuthenticatedWorkOrdersIndexRoute,
   AuthenticatedRecordKindIdRoute: AuthenticatedRecordKindIdRoute,
 }

@@ -113,7 +113,7 @@ function fmt(iso: string) {
 function entityLinkFor(e: AuditEntry): { to: string; params?: any } | null {
   switch (e.entity) {
     case "line": return { to: "/lines/$lineId", params: { lineId: e.entityId } };
-    case "station": return { to: "/stations/$stationId", params: { stationId: e.entityId } };
+    case "station": return null;
     case "user": return null;
     case "work_order": return { to: "/work-orders/$woId", params: { woId: e.entityId } };
     case "assignment": return null;

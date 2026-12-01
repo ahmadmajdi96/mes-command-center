@@ -423,7 +423,7 @@ function AndonRow({ a }: { a: AndonItem }) {
     </div>
   );
   const cls = `block rounded-lg border p-2.5 hover:ring-1 hover:ring-primary/40 ${color}`;
-  if (a.link.kind === "station") return <Link to="/stations/$stationId" params={{ stationId: a.link.id }} className={cls}>{body}</Link>;
+  if (a.link.kind === "station") return <Link to="/lines/$lineId" params={{ lineId: a.lineId }} className={cls}>{body}</Link>;
   if (a.link.kind === "hold") return <div className={`block rounded-lg border p-2.5 ${color}`}>{body}</div>;
   return <Link to="/lines/$lineId" params={{ lineId: a.lineId }} className={cls}>{body}</Link>;
 }
@@ -495,10 +495,10 @@ function LineDetailDialog({ lineId, onClose, f, dt }: { lineId: string | null; o
           <h4 className="mb-1 text-xs font-semibold">Stations ({stations.length})</h4>
           <div className="grid gap-1.5 sm:grid-cols-2">
             {stations.map((st) => (
-              <Link key={st.id} to="/stations/$stationId" params={{ stationId: st.id }} className="flex items-center justify-between rounded-lg border border-border/60 bg-card/40 px-2 py-1.5 text-xs hover:border-primary/50">
+              <div key={st.id} className="flex items-center justify-between rounded-lg border border-border/60 bg-card/40 px-2 py-1.5 text-xs">
                 <span><span className="font-mono text-muted-foreground">{st.sequence}. </span>{st.name}</span>
                 <span className="flex items-center gap-2"><span className="font-mono">{st.currentValue ?? ""}</span><StatusPill status={st.status} /></span>
-              </Link>
+              </div>
             ))}
           </div>
         </div>

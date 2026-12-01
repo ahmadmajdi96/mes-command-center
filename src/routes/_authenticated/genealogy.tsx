@@ -48,15 +48,6 @@ function Genealogy() {
           <p className="text-sm text-muted-foreground">Lot consumption records streamed to the Traceability system</p>
         </div>
         <div className="flex gap-2">
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Search lot, material…"
-              className="h-9 w-60 rounded-lg border border-border/60 bg-card/60 pl-8 pr-3 text-sm focus:border-primary/50 focus:outline-none"
-            />
-          </div>
           <EntityFormDialog<Omit<GenealogyRecord, "id">>
             title="Record Lot Consumption"
             fields={genFields(store.workOrders)}
@@ -78,6 +69,17 @@ function Genealogy() {
       </div>
 
       <div className="space-y-4">
+        <div className="glass-panel flex flex-wrap items-center gap-2 rounded-2xl p-3">
+          <div className="relative min-w-[220px] flex-1">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Search lot, material…"
+              className="h-9 w-full rounded-lg border border-border/60 bg-card/60 pl-8 pr-3 text-sm focus:border-primary/50 focus:outline-none"
+            />
+          </div>
+        </div>
         {filtered.length === 0 && (
           <div className="glass-panel rounded-2xl p-8 text-center text-sm text-muted-foreground">No records match your search.</div>
         )}

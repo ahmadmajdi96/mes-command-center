@@ -5,6 +5,7 @@ export const RETIRED_PAGE_ROOTS = [
   "execution", "mobile", "hmi", "operator", "step-templates",
   "master-data", "erp-contract", "integrations", "integration-health", "access", "roles",
   "downtime", "analytics", "tools", "telemetry", "inspection-plans", "nonconformance", "settings", "quality",
+  "machines", "stations",
 ] as const;
 
 export const RETIRED_RECORD_KINDS = [

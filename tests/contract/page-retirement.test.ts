@@ -1,9 +1,28 @@
 import { describe, expect, it } from "vitest";
 import { activeNotificationLink, RETIRED_PAGE_ROOTS, RETIRED_RECORD_KINDS } from "../../src/lib/page-retirement";
 import { KINDS } from "../../src/lib/record-kinds";
+import { overview, execution, monitoring, platform } from "../../src/components/app-sidebar";
 import { existsSync } from "node:fs";
 
 describe("Retired UI pages", () => {
+  it.each(["machines", "stations"])("visitors cannot open the retired %s page or its alerts", (root) => {
+    expect(activeNotificationLink(`/${root}`)).toBeNull();
+    expect(activeNotificationLink(`/${root}/example?tab=details`)).toBeNull();
+    for (const suffix of [".tsx", ".index.tsx", ".$machineId.tsx", ".$stationId.tsx"]) {
+      expect(existsSync(`src/routes/_authenticated/${root}${suffix}`)).toBe(false);
+    }
+  });
+  it("preserves shared machine and station services after retiring their pages", () => {
+    for (const file of ["src/lib/machines.ts", "src/lib/mes/machines.functions.ts", "src/lib/mes/machine-drivers.ts", "src/lib/mes-store.tsx", "src/routes/api/mes/v1/edge.$action.ts"]) {
+      expect(existsSync(file)).toBe(true);
+    }
+  });
+  it("keeps every sidebar item unique in title, url, and icon", () => {
+    const items = [...overview, ...execution, ...monitoring, ...platform];
+    expect(new Set(items.map((i) => i.title)).size).toBe(items.length);
+    expect(new Set(items.map((i) => i.url)).size).toBe(items.length);
+    expect(new Set(items.map((i) => i.icon)).size).toBe(items.length);
+  });
   it.each(["downtime", "analytics", "tools", "telemetry", "inspection-plans", "nonconformance", "settings", "quality"])("visitors cannot open the retired %s page or its alerts", (root) => {
     expect(activeNotificationLink(`/${root}/example?tab=details`)).toBeNull();
     for (const suffix of [".tsx", ".index.tsx", ".$planId.tsx", ".$ncId.tsx"]) {
@@ -29,7 +48,7 @@ describe("Retired UI pages", () => {
     }
   });
   it("keeps retained execution and trace destinations", () => {
-    for (const path of ["/work-orders/WO-1", "/record/trace/PO-1", "/material-lots/LOT-1", "/profile", "/stations/ST-1"]) {
+    for (const path of ["/work-orders/WO-1", "/record/trace/PO-1", "/material-lots/LOT-1", "/profile", "/lines/LINE-1"]) {
       expect(activeNotificationLink(path)).toBe(path);
     }
     expect(activeNotificationLink("/users-extra")).toBe("/users-extra");

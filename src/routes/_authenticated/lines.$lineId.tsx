@@ -444,7 +444,7 @@ function LineDetailPage() {
           <div className="flex items-center gap-2 text-xs text-muted-foreground"><SlidersHorizontal className="h-4 w-4" /><select value={stationType} onChange={(event) => setStationType(event.target.value as "all" | StationType)} aria-label="Filter stations by type" className="h-9 rounded-md border border-border/60 bg-background px-2"><option value="all">All types</option><option value="automatic">Automatic</option><option value="manual">Manual</option></select><select value={stationStatus} onChange={(event) => setStationStatus(event.target.value as "all" | StationStatus)} aria-label="Filter stations by status" className="h-9 rounded-md border border-border/60 bg-background px-2"><option value="all">All statuses</option><option value="running">Running</option><option value="idle">Idle</option><option value="down">Down</option><option value="maintenance">Maintenance</option></select></div>
         </div>
         {stationList.toolbar}
-        <div className="overflow-x-auto">
+        <div className="mt-3 overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="text-[10px] uppercase tracking-wider text-muted-foreground">
               <tr className="border-b border-border/60">
@@ -756,11 +756,6 @@ function StationCard({
             <div className="mt-1.5">
               <div className="mb-1 flex items-center justify-between text-[9px] uppercase tracking-wider text-muted-foreground">
                 <span>Output history · {outputs.length}</span>
-                {outputs.length > 3 && (
-                  <Link to="/stations/$stationId" params={{ stationId: s.id }} className="text-primary hover:underline">
-                    view all
-                  </Link>
-                )}
               </div>
               {outputs.length === 0 ? (
                 <div className="rounded border border-dashed border-border/60 px-1.5 py-1 text-[10px] text-muted-foreground">
